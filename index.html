@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAS FOOTBALL PUPR MADINA</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://smldauayhsvujrwixlto.supabase.co"
+const SUPABASE_KEY = "sb_publishable_JmnVRxtP2indiMZE5DECVA_P9Vc2SoP"
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#374151;color:white;padding:15px}
+.card{background:#eab308;border-radius:15px;padding:15px;margin-bottom:12px}
+h1{font-size:20px;text-align:center;margin:5px 0;color:#60a5fa}
+.motto{text-align:center;font-size:13px;color:#ef4444;font-weight:bold;margin-bottom:15px}
+input,select{width:100%;padding:11px;border-radius:10px;border:none;margin:6px 0;background:#334155;color:white}
+button{width:100%;padding:12px;border:none;border-radius:10px;background:#22c;color:white;font-weight:bold;font-size:15px;margin-top:5px}
+.btn2{background:#475}.btnRed{background:#ef4444}.btnSmall{width:auto;padding:7px 10px;font-size:12px;margin:2px}
+.btnKuning{background:#eab308;color:black}
+.member{display:flex;justify-content:space-between;align-items:center;background:#334155;padding:10px;border-radius:10px;margin:5px 0}
+.trx{display:flex;justify-content:space-between;background:#334155;padding:10px;border-radius:10px;margin:5px 0;font-size:13px}
+.badge{padding:4px 8px;border-radius:20px;font-size:11px;background:#22c55e}
+.badgeBelum{background:#ef4444}
+.saldo{display:flex;gap:8px;text-align:center}
+.saldo div{flex:1;background:#334155;padding:10px;border-radius:10px}
+.saldo b{font-size:17px;display:block}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="loginPage" class="card" style="margin-top:60px">
+<h1>⚽ TIM FOOTBALL MADINA</h1>
+<p class="motto">🔥🔥🔥DARI KITA,UNTUK KITA SEMUA! 🔥🔥🔥</p>
+<p style="text-align:center;font-size:13px">Masukkan Password Kas</p>
+<input type="password" id="passInput" placeholder="Password...">
+<button onclick="masukAdmin()">MASUK KE KAS 🔓</button>
+<p style="text-align:center;font-size:12px;color:#0d47a1"> BY : #ARTUP </p>
+<button class="btn2" onclick="masukAnggota()">Masuk Sebagai Anggota (Lihat Saja) 👁️</button>
+</div>
+<div id="mainPage" class="hidden">
+<h1>⚽ KAS FOOTBALL PUPR MADINA</h1>
+<p class="motto">DARI KITA, UNTUK KITA SEMUA! 🔥<br><span style="color:white;font-weight:normal">👉IURAN PUPR MADINA👈</span></p>
+<div class="card">
+<b>📊 LAPORAN PER MINGGU (MULAI 05 NOV)</b>
+<p style="text-align:center">
+<button class="btnSmall" onclick="geserMinggu(-1)"> << Minggu Lalu </button>
+<button class="btnSmall" onclick="geserMinggu(0)"> Minggu Ini </button>
+<button class="btnSmall" onclick="geserMinggu(1)"> Minggu Depan >> </button>
+</p>
+<b id="judulMinggu" style="display:block;text-align:center;margin:6px 0">Minggu Ini</b>
+<p style="font-size:13px">Masuk: <b id="mingguMasuk">Rp 0</b><br>Keluar: <b id="mingguKeluar">Rp 0</b><br>Sisa: <b id="mingguSisa">Rp 0</b></p>
+<div id="listMingguan"></div>
+</div>
+<div class="saldo">
+<div>Total Iuran<br><b id="totalIuran">Rp 0</b></div>
+<div>Donasi<br><b id="totalDonasi">Rp 0</b></div>
+<div>Saldo Akhir<br><b id="saldoAkhir" style="color:#22c55e">Rp 0</b></div>
+</div>
+<div class="card">
+<b id="roleText"></b>
+<p style="font-size:12px">Sudah Bayar: <span id="sudah">0</span> | Belum: <span id="belum">0</span> | Iuran / Minggu: Rp 5.000</p>
+<div class="admin-only">
+<input id="namaBaru" placeholder="Nama pemain baru...">
+<button onclick="tambahPemain()">+ TAMBAH PEMAIN</button>
+</div>
+<input type="text" id="cariPemain" placeholder="🔍 Cari nama pemain..." oninput="tampil()" style="width:100%;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #ccc;">
+<div id="list"></div>
+<button class="btnRed btnSmall admin-only" onclick="resetBulan()">Reset Semua Pemain</button>
+</div>
+<div class="card">
+<b>💰 KAS MASUK / KELUAR</b>
+<div class="admin-only">
+<select id="jenis"><option value="masuk">Masuk (Donasi)</option><option value="keluar">Keluar</option></select>
+<select id="kategori"><option>Sewa Lapangan</option><option>Beli Bola</option><option>Air Minum</option><option>Donasi</option><option>Lainnya</option></select>
+<input id="jumlahKas" type="number" placeholder="Jumlah Rp...">
+<input id="ketKas" placeholder="Keterangan...">
+<input id="tglKas" type="date">
+<button onclick="tambahKas()">SIMPAN TRANSAKSI ✅</button>
+</div>
+<select id="filterKat" onchange="tampilKas()"><option>Semua</option><option>Sewa Lapangan</option><option>Beli Bola</option><option>Air Minum</option><option>Donasi</option></select>
+<div id="listKas"></div>
+<button class="btnRed btnSmall admin-only" onclick="hapusSemuaKas()">Hapus Semua Kas</button>
+</div>
+<div class="card admin-only">
+<b>🔐 Ganti Password</b>
+<input id="passBaru" placeholder="Password baru...">
+<button onclick="gantiPassword()">GANTI PASSWORD</button>
+</div>
+<div class="card">
+<button class="btn2" onclick="logout()">Keluar / Logout</button>
+</div>
+</div>
+<script>
+let PASSWORD = localStorage.getItem('passKas') || 'BOLA123';
+let ROLE = "";
+let pemain = [];
+let kasList = [];
+let mingguOffset = 0;
+function getBayar(p){ return p.bayarrp ?? p.bayarRp ?? 0; }
+async function loadData(){
+  let p = await db.from('pemain').select('*').order('id');
+  if(p.error) alert("Error load pemain: "+p.error.message);
+  if(p.data) pemain = p.data;
+  let k = await db.from('kas').select('*').order('id',{ascending:false});
+  if(k.error) alert("Error load kas: "+k.error.message);
+  if(k.data) kasList = k.data;
+  tampil(); tampilKas(); tampilMingguan();
+}
+function subscribe(){
+  db.channel('realtime-all')
+    .on('postgres_changes',{event:'*',schema:'public',table:'pemain'},()=>loadData())
+    .on('postgres_changes',{event:'*',schema:'public',table:'kas'},()=>loadData())
+    .subscribe();
+}
+function masukAdmin(){ if(document.getElementById('passInput').value===PASSWORD){ROLE="admin"; bukaApp();} else alert("Password salah!"); }
+function masukAnggota(){ROLE="anggota"; bukaApp();}
+async function bukaApp(){
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('mainPage').classList.remove('hidden');
+  document.getElementById('roleText').innerText = ROLE==="admin" ? "SELAMAT DATANG DI PORTAL KAS PUPR" : "Login sebagai: ANGGOTA (Lihat Saja)";
+  let semuaAdmin = document.querySelectorAll('.admin-only');
+  for(let i=0; i<semuaAdmin.length; i++){ semuaAdmin[i].style.display = (ROLE === "admin") ? "block" : "none"; }
+  await loadData(); subscribe();
+}
+function logout(){ location.reload(); }
+function gantiPassword(){ let b=document.getElementById('passBaru').value; if(!b) return alert("Isi password baru!"); localStorage.setItem('passKas',b); PASSWORD=b; alert("Password baru: "+b); }
+function tampil(){
+let list=document.getElementById('list'); let total=0,sudah=0,belum=0;
+let cari = document.getElementById('cariPemain') ? document.getElementById('cariPemain').value.toLowerCase() : "";
+let tampilPemain = pemain.filter(p => p.nama.toLowerCase().includes(cari));
+tampilPemain.forEach((p)=>{
+  let bayar = getBayar(p);
+  total+=bayar;
+  if(bayar>0) sudah++; else belum++;
+});
+let keluar=0,donasi=0;
+kasList.forEach(k=>{ if(k.jenis==="keluar") keluar+=parseInt(k.jumlah); else donasi+=parseInt(k.jumlah); });
+let saldo = total + donasi - keluar;
+document.getElementById('totalIuran').innerText="Rp "+total.toLocaleString('id-ID');
+document.getElementById('totalDonasi').innerText="Rp "+donasi.toLocaleString('id-ID');
+document.getElementById('saldoAkhir').innerText="Rp "+saldo.toLocaleString('id-ID');
+document.getElementById('sudah').innerText=sudah; document.getElementById('belum').innerText=belum;
+list.innerHTML="";
+tampilPemain.forEach((p)=>{
+let bayarRp = getBayar(p);
+let minggu = Math.floor(bayarRp / 5000);
+let label = bayarRp>0 ? "SUDAH Rp "+bayarRp.toLocaleString('id-ID')+" ("+minggu+" Minggu)" : "BELUM BAYAR";
+let tombol = "";
+if(ROLE==="admin"){
+  tombol = `<br><button class="btnSmall" onclick="bayarPemain(${p.id})">+ Bayar 💰</button> <button class="btnSmall btnKuning" onclick="batalBayar(${p.id})">Batal ↩️</button> <button class="btnSmall btnRed" onclick="hapus(${p.id})">Hapus</button>`;
+}
+list.innerHTML+=`<div class="member"><div><b>${p.nama}</b><br><span class="badge ${bayarRp>0?"":"badgeBelum"}" style="display:inline-block;margin-top:4px">${label}</span></div><span>${tombol}</span></div>`;
+});
+if(pemain.length===0) list.innerHTML="<p style='font-size:13px'>Belum ada pemain. Tambah dulu.</p>";
+}
+async function tambahPemain(){
+  if(ROLE!=="admin") return;
+  let n=document.getElementById('namaBaru').value.trim();
+  if(!n) return alert("Isi nama!");
+  let res = await db.from('pemain').insert([{nama:n,bayarrp:0}]);
+  if(res.error){ alert("GAGAL TAMBAH: "+res.error.message); return; }
+  document.getElementById('namaBaru').value="";
+  await loadData(); alert("Berhasil tambah "+n+" ✅");
+}
+async function bayarPemain(id){
+  if(ROLE!=="admin") return;
+  let p = pemain.find(x=>x.id===id);
+  let jml = prompt("Bayar berapa untuk "+p.nama+"?\nKetik 5000 = 1 Minggu\nKetik 15000 = 3 Minggu\nKetik 10000 = 2 Minggu", "5000");
+  if(!jml) return;
+  jml = parseInt(jml);
+  if(!jml || jml<=0) return alert("Jumlah salah!");
+  let res = await db.from('pemain').update({bayarrp:getBayar(p)+jml}).eq('id',id);
+  if(res.error) return alert("GAGAL BAYAR: "+res.error.message);
+  await loadData();
+}
+async function batalBayar(id){
+  if(ROLE!=="admin") return;
+  let p = pemain.find(x=>x.id===id);
+  let sekarang = getBayar(p);
+  if(sekarang<=0) return alert(p.nama+" belum bayar, jadi tidak ada yang dibatalkan!");
+  let jml = prompt("Batalkan berapa untuk "+p.nama+"?\nSekarang dia sudah bayar Rp "+sekarang+"\nKetik 5000 untuk batal 1 Minggu\nKetik 0 / kosongkan untuk batal SEMUA", "5000");
+  if(jml===null) return;
+  if(jml==="" || jml==="0"){
+    if(confirm("Batalkan SEMUA bayaran "+p.nama+" (Rp "+sekarang+") jadi 0 lagi?")){
+      await db.from('pemain').update({bayarrp:0}).eq('id',id); await loadData(); alert("Dibatalkan semua ✅");
+    }
+    return;
+  }
+  jml = parseInt(jml);
+  if(!jml || jml<=0) return alert("Jumlah salah!");
+  if(jml > sekarang) return alert("Tidak bisa batal lebih dari yang sudah dibayar!");
+  await db.from('pemain').update({bayarrp:sekarang-jml}).eq('id',id);
+  await loadData(); alert("Dibatalkan Rp "+jml.toLocaleString('id-ID')+" ✅");
+}
+async function hapus(id){ if(ROLE!=="admin") return; let p=pemain.find(x=>x.id===id); if(confirm("Hapus "+p.nama+"?")){ await db.from('pemain').delete().eq('id',id); await loadData(); } }
+async function resetBulan(){ if(ROLE!=="admin") return; if(confirm("Reset semua pemain jadi 0 lagi?")){ await db.from('pemain').update({bayarrp:0}).neq('id',0); await loadData(); } }
+async function tambahKas(){
+if(ROLE!=="admin") return;
+let jenis=document.getElementById('jenis').value;
+let kategori=document.getElementById('kategori').value;
+let jumlah=parseInt(document.getElementById('jumlahKas').value);
+let ket=document.getElementById('ketKas').value||kategori;
+let tgl=document.getElementById('tglKas').value || null;
+if(!jumlah) return alert("Isi jumlah dulu!");
+let res = await db.from('kas').insert([{jenis,kategori,jumlah,ket,tgl}]);
+if(res.error) return alert("GAGAL KAS: "+res.error.message);
+document.getElementById('jumlahKas').value=""; await loadData(); alert("Tersimpan ✅");
+}
+function tampilKas(){
+let f=document.getElementById('filterKat').value;
+let div=document.getElementById('listKas'); div.innerHTML="";
+kasList.forEach((k)=>{ if(f!=="Semua" && k.kategori!==f) return; div.innerHTML+=`<div class="trx"><div><b>${k.kategori}</b><br><span style="font-size:11px">${k.ket} - ${k.tgl||''}</span></div><b style="color:${k.jenis==="masuk"?"#22c55e":"#ef4444"}">${k.jenis==="masuk"?"+":"-"}Rp ${parseInt(k.jumlah).toLocaleString('id-ID')}</b></div>`; });
+if(div.innerHTML==="") div.innerHTML="<p style='font-size:13px'>Belum ada transaksi.</p>";
+}
+async function hapusSemuaKas(){ if(ROLE!=="admin") return; if(confirm("Hapus semua kas?")){ await db.from('kas').delete().neq('id',0); await loadData(); } }
+function geserMinggu(n){ if(n===0) mingguOffset=0; else mingguOffset+=n; tampilMingguan(); }
+function tampilMingguan(){
+  let hariIni = new Date();
+  hariIni.setDate(hariIni.getDate() + mingguOffset*7);
+  let hari = hariIni.getDay();
+  let selisih = -((hari - 4 + 7) % 7);
+  let awal = new Date(hariIni); awal.setDate(hariIni.getDate()+selisih);
+  awal.setHours(0,0,0,0);
+  let akhir = new Date(awal); akhir.setDate(awal.getDate()+6);
+  akhir.setHours(23,59,59,999);
+  let namaBulan = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  let tglMulai = new Date(2026, 10, 5);
+  let mingguKe = Math.floor((awal - tglMulai) / (7*24*60*60*1000)) + 1;
+  document.getElementById('judulMinggu').innerText = "Minggu Ke-" + mingguKe + ": " + awal.getDate()+" "+namaBulan[awal.getMonth()]+" - "+akhir.getDate()+" "+namaBulan[akhir.getMonth()]+" "+akhir.getFullYear() + (mingguOffset===0 ? " (Minggu Ini)" : "");
+  let masuk=0, keluar=0;
+  let div = document.getElementById('listMingguan');
+  div.innerHTML="";
+  kasList.forEach((k)=>{
+    if(!k.tgl) return;
+    let t = new Date(k.tgl);
+    if(t < awal || t > akhir) return;
+    if(k.jenis==="masuk") masuk+=parseInt(k.jumlah); else keluar+=parseInt(k.jumlah);
+    div.innerHTML+=`<div class="trx"><div><b>${k.kategori}</b><br><span style="font-size:11px">${k.ket} - ${k.tgl}</span></div><b>${k.jenis==="masuk"?"+":"-"}Rp ${parseInt(k.jumlah).toLocaleString('id-ID')}</b></div>`;
+  });
+  document.getElementById('mingguMasuk').innerText="Rp "+masuk.toLocaleString('id-ID');
+  document.getElementById('mingguKeluar').innerText="Rp "+keluar.toLocaleString('id-ID');
+  document.getElementById('mingguSisa').innerText="Rp "+(masuk-keluar).toLocaleString('id-ID');
+  if(div.innerHTML==="") div.innerHTML="<p>Tidak ada transaksi di minggu ini.</p>";
+}
+</script>
+</body>
+</html>
