@@ -289,5 +289,15 @@ function tampilMingguan(){
   if(div.innerHTML==="") div.innerHTML="<p>Tidak ada transaksi di minggu ini.</p>";
 }
 </script>
+  <div id="jamBox" style="text-align:center;background:white;margin:15px;padding:15px;border-radius:15px;font-weight:bold;font-size:22px;color:#0f172a">🕐 --:--:--</div>
+<script>
+function updateJam(){
+let now=new Date();
+let jam=now.toLocaleTimeString('id-ID');
+let tgl=now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.getElementById('jamBox').innerHTML="🕐 "+jam+"<br><span style='font-size:14px;font-weight:normal'>"+tgl+"</span>";
+}
+setInterval(updateJam,1000);updateJam();
+</script>
 </body>
 </html>
