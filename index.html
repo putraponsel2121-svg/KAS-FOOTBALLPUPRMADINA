@@ -343,9 +343,8 @@ p.style.display='block';
 p.innerHTML='<audio controls autoplay style="width:100%"><source src="https://upload.wikimedia.org/wikipedia/en/transcoded/2/2d/Champions_League_anthem.ogg/Champions_League_anthem.ogg.mp3" type="audio/mpeg"></audio>';
 b.innerHTML='⏸️ STOP LAGU';
 }
-  window.addEventListener('load', () => { setTimeout(() => { try{ playLagu(); }catch(e){} }, 800); });
-document.addEventListener('click', () => { let a=document.querySelector('#playerLagu audio'); if(a){ a.play().catch(()=>{}); } });
-document.addEventListener('touchstart', () => { let a=document.querySelector('#playerLagu audio'); if(a){ a.play().catch(()=>{}); } });
+  document.addEventListener('click', () => { let p=document.getElementById('playerLagu'); if(p && p.style.display!=='block'){ playLagu(); } }, { once:true });
+document.addEventListener('touchstart', () => { let p=document.getElementById('playerLagu'); if(p && p.style.display!=='block'){ playLagu(); } }, { once:true });
 tampilAbsen();
 </script>
 </body>
