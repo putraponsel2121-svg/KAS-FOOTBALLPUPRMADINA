@@ -219,7 +219,7 @@ async function tambahKas(){
   document.getElementById('jumlahKas').value=""; await loadData(); alert("Tersimpan ✅");
 }
 function editKas(id){
-  let k = kasList.find(x=>x.id===id);
+  let k = kasList.find(x=>x.id==id);
   if(!k) return;
   editKasId = id;
   document.getElementById('judulFormKas').textContent = "SEDANG EDIT - " + k.kategori;
