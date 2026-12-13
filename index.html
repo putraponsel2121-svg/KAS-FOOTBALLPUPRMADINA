@@ -223,7 +223,7 @@ function editKas(id){
   if(!k) return;
   editKasId = id;
   document.getElementById('judulFormKas').textContent = "SEDANG EDIT - " + k.kategori;
-  document.getElementById('jenis').value = k.jenis;
+  document.getElementById('jeniskas').value = k.jenis;
   document.getElementById('kategori').value = k.kategori;
   document.getElementById('jumlahKas').value = k.jumlah;
   document.getElementById('ketKas').value = k.ket||"";
