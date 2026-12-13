@@ -299,28 +299,51 @@ document.getElementById('jamBox').innerHTML="🕐 "+jam+"<br><span style='font-s
 }
 setInterval(updateJam,1000);updateJam();
 </script>
-  <div style="background:white;margin:15px;padding:15px;border-radius:15px;color:#0f172a">
-<h3 style="text-align:center;margin:0 0 10px">📸 Galeri Foto Football</h3>
-<input type="file" id="inputFoto" accept="image/*" style="background:#e2e8f0;color:black">
-<button onclick="uploadFoto()" style="width:100%;padding:11px;border:none;border-radius:10px;background:#16a34a;color:white;font-weight:bold;margin-top:8px;cursor:pointer">UPLOAD FOTO</button>
-<div id="galeriList" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"></div>
+<div style="background:white;margin:15px;padding:15px;border-radius:15px;color:#0f172a">
+<h3 style="text-align:center;margin:0 0 10px">✅ Absensi Hari Ini</h3>
+<p style="text-align:center;font-size:13px;color:#64748b;margin:0 0 10px">Pilih nama lu, klik HADIR!</p>
+<select id="pilihNama" style="width:100%;padding:11px;border-radius:10px;border:1px solid #cbd5e1;font-weight:bold">
+<option value="">-- Pilih Nama --</option>
+<option>AHMADIN</option><option>ABDURRAHMAN</option><option>ABRORY</option><option>ALURI</option><option>ABDUH</option><option>AHLI HIDAYAT</option><option>ABDUSSALAM HABIB</option><option>AFANDI</option><option>DODI</option><option>DONA</option><option>EDI ERWIN</option><option>FERRYANSYAH SIREGAR</option><option>FAHMI</option><option>GHAIS</option><option>HABIB BATRA</option><option>ILHAM</option><option>IPAN</option><option>IPAN KERIANG</option><option>IRBAL</option><option>IRFAN LUBIS</option><option>IRFAN TANJUNG</option><option>IRFAN LUBIS 2</option><option>IRFAN TANJUNG 2</option><option>MUSTAFA ARIFIN</option><option>M RIDWAN SANGAJI</option><option>OSAMA</option><option>PUTRA</option><option>RAHMAT K HOPIAN</option><option>RIDHO</option><option>RIDWAN HASAN</option><option>RIKO</option><option>SANGKOT</option><option>SYAF</option><option>SYUKRI PULUNGAN</option><option>YUSRI PULUNGAN</option><option>YANTO</option><option>YUSUF</option>
+</select>
+<button onclick="absenHadir()" style="width:100%;padding:12px;border:none;border-radius:10px;background:#16a34a;color:white;font-weight:bold;margin-top:8px;cursor:pointer">✅ SAYA HADIR</button>
+<button onclick="resetAbsen()" style="width:100%;padding:8px;border:none;border-radius:10px;background:#fee2e2;color:#dc2626;font-weight:bold;margin-top:6px;cursor:pointer">Reset Absensi (Buat Besok)</button>
+<div id="listHadir" style="margin-top:12px"></div>
+<p id="totalHadir" style="text-align:center;font-weight:bold;margin:8px 0 0"></p>
+</div>
+
+<div style="background:#0f172a;margin:15px;padding:15px;border-radius:15px;color:white;text-align:center">
+<h3 style="margin:0 0 5px">🎵 Lagu Penyemangat</h3>
+<p style="font-size:13px;color:#94a3b8;margin:0 0 12px">Champions League Anthem - Biar berasa final!</p>
+<button onclick="playLagu()" id="btnLagu" style="width:100%;padding:12px;border:none;border-radius:10px;background:#eab308;color:black;font-weight:bold;cursor:pointer">▶️ PLAY LAGU CHAMPIONS LEAGUE</button>
+<div id="playerLagu" style="display:none;margin-top:10px"></div>
 </div>
 <script>
-let fotoList=JSON.parse(localStorage.getItem('fotoFootball')||'[]');
-function tampilFoto(){
-let el=document.getElementById('galeriList');
-if(fotoList.length==0){el.innerHTML="<p style='grid-column:span 2;text-align:center;color:gray'>Belum ada foto</p>";return}
-el.innerHTML=fotoList.map((f,i)=>`<div style="position:relative"><img src="${f}" style="width:100%;height:120px;object-fit:cover;border-radius:10px"><button onclick="hapusFoto(${i})" style="position:absolute;top:5px;right:5px;background:red;color:white;border:none;border-radius:50%;width:25px;height:25px">X</button></div>`).join('');
+let hadirList=JSON.parse(localStorage.getItem('absenFootball')||'[]');
+function tampilAbsen(){
+let el=document.getElementById('listHadir');
+let tot=document.getElementById('totalHadir');
+if(hadirList.length==0){el.innerHTML="<p style='text-align:center;color:gray;font-size:13px'>Belum ada yang hadir hari ini</p>";tot.innerHTML="";return}
+el.innerHTML=hadirList.map((n,i)=>`<div style="display:flex;justify-content:space-between;background:#f0fdf4;padding:8px 10px;border-radius:8px;margin-bottom:5px;font-weight:bold"><span>✅ ${n}</span><button onclick="hapusAbsen(${i})" style="background:red;color:white;border:none;border-radius:50%;width:22px;height:22px">X</button></div>`).join('');
+tot.innerHTML="Total Hadir: "+hadirList.length+" Orang";
 }
-function uploadFoto(){
-let file=document.getElementById('inputFoto').files[0];
-if(!file){alert('Pilih foto dulu say!');return}
-let r=new FileReader();
-r.onload=function(e){fotoList.unshift(e.target.result);localStorage.setItem('fotoFootball',JSON.stringify(fotoList));tampilFoto();document.getElementById('inputFoto').value=''};
-r.readAsDataURL(file);
+function absenHadir(){
+let nama=document.getElementById('pilihNama').value;
+if(!nama){alert('Pilih nama lu dulu say!');return}
+if(hadirList.includes(nama)){alert(nama+' udah hadir!');return}
+hadirList.push(nama);localStorage.setItem('absenFootball',JSON.stringify(hadirList));tampilAbsen();
 }
-function hapusFoto(i){if(confirm('Hapus foto ini?')){fotoList.splice(i,1);localStorage.setItem('fotoFootball',JSON.stringify(fotoList));tampilFoto();}}
-tampilFoto();
+function hapusAbsen(i){hadirList.splice(i,1);localStorage.setItem('absenFootball',JSON.stringify(hadirList));tampilAbsen();}
+function resetAbsen(){if(confirm('Reset semua absensi buat hari baru?')){hadirList=[];localStorage.setItem('absenFootball',JSON.stringify(hadirList));tampilAbsen();}}
+function playLagu(){
+let p=document.getElementById('playerLagu');
+let b=document.getElementById('btnLagu');
+if(p.style.display=='block'){p.style.display='none';p.innerHTML='';b.innerHTML='▶️ PLAY LAGU CHAMPIONS LEAGUE';return}
+p.style.display='block';
+p.innerHTML='<iframe width="100%" height="180" src="https://www.youtube.com/embed/8mF5xW5VvJ0?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+b.innerHTML='⏸️ STOP LAGU';
+}
+tampilAbsen();
 </script>
 </body>
 </html>
