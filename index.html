@@ -230,7 +230,7 @@ function editKas(id){
   document.getElementById('tglKas').value = k.tgl||"";
   document.getElementById('btnSimpanKas').textContent = "SIMPAN EDITAN ✅";
   document.getElementById('btnBatalEdit').classList.remove('hidden');
-  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('judulFormKas').scrollIntoView({behavior:'smooth',block:'center'});
 }
 function batalEditKas(){
   editKasId=null;
