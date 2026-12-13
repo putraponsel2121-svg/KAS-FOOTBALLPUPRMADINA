@@ -147,15 +147,15 @@ document.getElementById('totalDonasi').innerText="Rp "+donasi.toLocaleString('id
 document.getElementById('saldoAkhir').innerText="Rp "+saldo.toLocaleString('id-ID');
 document.getElementById('sudah').innerText=sudah; document.getElementById('belum').innerText=belum;
 list.innerHTML="";
-tampilPemain.forEach((p)=>{
+tampilPemain.forEach((p,i)=>{
 let bayarRp = getBayar(p);
 let minggu = Math.floor(bayarRp / 5000);
 let label = bayarRp>0 ? "SUDAH Rp "+bayarRp.toLocaleString('id-ID')+" ("+minggu+" Minggu)" : "BELUM BAYAR";
 let tombol = "";
 if(ROLE==="admin"){
-  tombol = `<br><button class="btnSmall" onclick="bayarPemain(${p.id})">+ Bayar 💰</button> <button class="btnSmall btnKuning" onclick="batalBayar(${p.id})">Batal ↩️</button> <button class="btnSmall btnRed" onclick="hapus(${p.id})">Hapus</button>`;
+tombol = `<br> <button class="btnSmall btnKuning" onclick="editNamaPemain(${p.id})">Edit ✏️</button> <button class="btnSmall" onclick="bayarPemain(${p.id})">+ Bayar 💰</button> <button class="btnSmall btnKuning" onclick="batalBayar(${p.id})">Batal ↩️</button> <button class="btnSmall btnRed" onclick="hapus(${p.id})">Hapus</button>`;
 }
-list.innerHTML+=`<div class="member"><div><b>${p.nama}</b><br><span class="badge ${bayarRp>0?"":"badgeBelum"}" style="display:inline-block;margin-top:4px">${label}</span></div><span>${tombol}</span></div>`;
+list.innerHTML+=`<div class="member"><div><b>${i+1}. ${p.nama}</b><br><span class="badge ${bayarRp>0?"":"badgeBelum"}" style="display:inline-block;margin-top:4px">${label}</span></div><span>${tombol}</span></div>`;
 });
 if(pemain.length===0) list.innerHTML="<p style='font-size:13px'>Belum ada pemain. Tambah dulu.</p>";
 }
@@ -167,6 +167,17 @@ async function tambahPemain(){
   if(res.error){ alert("GAGAL TAMBAH: "+res.error.message); return; }
   document.getElementById('namaBaru').value="";
   await loadData(); alert("Berhasil tambah "+n+" ✅");
+}
+  async function editNamaPemain(id){
+  if(ROLE!=="admin") return;
+  let p = pemain.find(x=>x.id===id);
+  let baru = prompt("Edit nama pemain:\nNama lama: "+p.nama, p.nama);
+  if(!baru) return;
+  baru = baru.trim();
+  if(!baru || baru===p.nama) return;
+  let res = await db.from('pemain').update({nama:baru}).eq('id',id);
+  if(res.error) return alert("GAGAL EDIT NAMA: "+res.error.message);
+  await loadData(); alert("Nama diubah jadi "+baru+" ✅");
 }
 async function bayarPemain(id){
   if(ROLE!=="admin") return;
