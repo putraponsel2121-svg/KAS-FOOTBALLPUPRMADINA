@@ -243,7 +243,7 @@ function batalEditKas(){
 function tampilKas(){
   let f=document.getElementById('filterKat').value;
   let div=document.getElementById('listKas'); div.innerHTML="";
-  kasList.forEach(k=>{ if(f!=="Semua" && k.kategori!==f) return; div.innerHTML+=`<div class="trx"><div><b>${k.kategori}</b><br><span style="font-size:11px">${k.ket} - ${k.tgl||''}</span></div><b style="color:${k.jenis==='masuk'?'green':'red'}">${k.jenis==='masuk'?'+':'-'} Rp ${Number(k.jumlah).toLocaleString('id-ID')}</b><button onclick="editKas('${k.id}')">EDIT ✏️</button></div>`; });
+  kasList.forEach(k=>{ if(f!=="Semua" && k.kategori!==f) return; div.innerHTML+=`<div class="trx"><div><b>${k.kategori}</b><br><span style="font-size:11px">${k.ket} - ${k.tgl||''}</span></div><b style="color:${k.jenis==='masuk'?'green':'red'}">${k.jenis==='masuk'?'+':'-'} Rp ${Number(k.jumlah).toLocaleString('id-ID')}</b><button style="padding:4px 8px;font-size:11px;width:auto;margin:0" onclick="editKas('${k.id}')">EDIT ✏️</button></div>`; });
   if(div.innerHTML==="") div.innerHTML="<p style='font-size:13px'>Belum ada transaksi.</p>";
 }
 async function hapusSemuaKas(){ if(ROLE!=="admin") return; if(confirm("Hapus semua kas?")){ await db.from('kas').delete().neq('id',0); await loadData(); } }
