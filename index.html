@@ -344,7 +344,8 @@ p.innerHTML='<audio controls autoplay style="width:100%"><source src="https://up
 b.innerHTML='⏸️ STOP LAGU';
 }
   window.addEventListener('load', () => { setTimeout(() => { try{ playLagu(); }catch(e){} }, 800); });
-document.addEventListener('click', () => { let p=document.getElementById('playerLagu'); if(p && p.style.display!=='block'){ playLagu(); } }, { once:true });
+document.addEventListener('click', () => { let a=document.querySelector('#playerLagu audio'); if(a){ a.play().catch(()=>{}); } });
+document.addEventListener('touchstart', () => { let a=document.querySelector('#playerLagu audio'); if(a){ a.play().catch(()=>{}); } });
 tampilAbsen();
 </script>
 </body>
