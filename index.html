@@ -73,12 +73,14 @@ button{width:100%;padding:12px;border:none;border-radius:10px;background:#22c;co
 <div class="card">
 <b>💰 KAS MASUK / KELUAR</b>
 <div class="admin-only">
+<p id="judulFormKas" style="font-size:13px;color:#0d47a1;font-weight:bold;margin:0">Tambah Transaksi Baru:</p>
 <select id="jenis"><option value="masuk">Masuk (Donasi)</option><option value="keluar">Keluar</option></select>
 <select id="kategori"><option>Sewa Lapangan</option><option>Beli Bola</option><option>Air Minum</option><option>Donasi</option><option>Lainnya</option></select>
 <input id="jumlahKas" type="number" placeholder="Jumlah Rp...">
 <input id="ketKas" placeholder="Keterangan...">
 <input id="tglKas" type="date">
-<button onclick="tambahKas()">SIMPAN TRANSAKSI ✅</button>
+<button id="btnSimpanKas" onclick="tambahKas()">SIMPAN TRANSAKSI ✅</button>
+<button id="btnBatalEdit" class="hidden" onclick="batalEditKas()">BATAL EDIT ✖️</button>
 </div>
 <select id="filterKat" onchange="tampilKas()"><option>Semua</option><option>Sewa Lapangan</option><option>Beli Bola</option><option>Air Minum</option><option>Donasi</option></select>
 <div id="listKas"></div>
@@ -99,6 +101,7 @@ let ROLE = "";
 let pemain = [];
 let kasList = [];
 let mingguOffset = 0;
+let editKasId = null;
 function getBayar(p){ return p.bayarrp ?? p.bayarRp ?? 0; }
 async function loadData(){
   let p = await db.from('pemain').select('*').order('id');
@@ -198,22 +201,50 @@ async function batalBayar(id){
 async function hapus(id){ if(ROLE!=="admin") return; let p=pemain.find(x=>x.id===id); if(confirm("Hapus "+p.nama+"?")){ await db.from('pemain').delete().eq('id',id); await loadData(); } }
 async function resetBulan(){ if(ROLE!=="admin") return; if(confirm("Reset semua pemain jadi 0 lagi?")){ await db.from('pemain').update({bayarrp:0}).neq('id',0); await loadData(); } }
 async function tambahKas(){
-if(ROLE!=="admin") return;
-let jenis=document.getElementById('jenis').value;
-let kategori=document.getElementById('kategori').value;
-let jumlah=parseInt(document.getElementById('jumlahKas').value);
-let ket=document.getElementById('ketKas').value||kategori;
-let tgl=document.getElementById('tglKas').value || null;
-if(!jumlah) return alert("Isi jumlah dulu!");
-let res = await db.from('kas').insert([{jenis,kategori,jumlah,ket,tgl}]);
-if(res.error) return alert("GAGAL KAS: "+res.error.message);
-document.getElementById('jumlahKas').value=""; await loadData(); alert("Tersimpan ✅");
+  if(ROLE!=="admin") return;
+  let jenis=document.getElementById('jenis').value;
+  let kategori=document.getElementById('kategori').value;
+  let jumlah=parseInt(document.getElementById('jumlahKas').value);
+  let ket=document.getElementById('ketKas').value||kategori;
+  let tgl=document.getElementById('tglKas').value || null;
+  if(!jumlah) return alert("Isi jumlah dulu!");
+  if(editKasId){
+    let res = await db.from('kas').update({jenis,kategori,jumlah,ket,tgl}).eq('id',editKasId);
+    if(res.error) return alert("GAGAL EDIT KAS: "+res.error.message);
+    batalEditKas();
+    await loadData(); alert("Edit Tersimpan ✅"); return;
+  }
+  let res = await db.from('kas').insert([{jenis,kategori,jumlah,ket,tgl}]);
+  if(res.error) return alert("GAGAL KAS: "+res.error.message);
+  document.getElementById('jumlahKas').value=""; await loadData(); alert("Tersimpan ✅");
+}
+function editKas(id){
+  let k = kasList.find(x=>x.id===id);
+  if(!k) return;
+  editKasId = id;
+  document.getElementById('judulFormKas').textContent = "SEDANG EDIT - " + k.kategori;
+  document.getElementById('jenis').value = k.jenis;
+  document.getElementById('kategori').value = k.kategori;
+  document.getElementById('jumlahKas').value = k.jumlah;
+  document.getElementById('ketKas').value = k.ket||"";
+  document.getElementById('tglKas').value = k.tgl||"";
+  document.getElementById('btnSimpanKas').textContent = "SIMPAN EDITAN ✅";
+  document.getElementById('btnBatalEdit').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function batalEditKas(){
+  editKasId=null;
+  document.getElementById('judulFormKas').textContent = "Tambah Transaksi Baru:";
+  document.getElementById('btnSimpanKas').textContent = "SIMPAN TRANSAKSI ✅";
+  document.getElementById('btnBatalEdit').classList.add('hidden');
+  document.getElementById('jumlahKas').value="";
+  document.getElementById('ketKas').value="";
 }
 function tampilKas(){
-let f=document.getElementById('filterKat').value;
-let div=document.getElementById('listKas'); div.innerHTML="";
-kasList.forEach((k)=>{ if(f!=="Semua" && k.kategori!==f) return; div.innerHTML+=`<div class="trx"><div><b>${k.kategori}</b><br><span style="font-size:11px">${k.ket} - ${k.tgl||''}</span></div><b style="color:${k.jenis==="masuk"?"#22c55e":"#ef4444"}">${k.jenis==="masuk"?"+":"-"}Rp ${parseInt(k.jumlah).toLocaleString('id-ID')}</b></div>`; });
-if(div.innerHTML==="") div.innerHTML="<p style='font-size:13px'>Belum ada transaksi.</p>";
+  let f=document.getElementById('filterKat').value;
+  let div=document.getElementById('listKas'); div.innerHTML="";
+  kasList.forEach(k=>{ if(f!=="Semua" && k.kategori!==f) return; div.innerHTML+=`<div class="trx"><div><b>${k.kategori}</b><br><span style="font-size:11px">${k.ket} - ${k.tgl||''}</span></div><b style="color:${k.jenis==='masuk'?'green':'red'}">${k.jenis==='masuk'?'+':'-'} Rp ${Number(k.jumlah).toLocaleString('id-ID')}</b><button onclick="editKas('${k.id}')">EDIT ✏️</button></div>`; });
+  if(div.innerHTML==="") div.innerHTML="<p style='font-size:13px'>Belum ada transaksi.</p>";
 }
 async function hapusSemuaKas(){ if(ROLE!=="admin") return; if(confirm("Hapus semua kas?")){ await db.from('kas').delete().neq('id',0); await loadData(); } }
 function geserMinggu(n){ if(n===0) mingguOffset=0; else mingguOffset+=n; tampilMingguan(); }
