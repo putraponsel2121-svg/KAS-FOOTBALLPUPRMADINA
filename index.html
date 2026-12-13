@@ -299,5 +299,28 @@ document.getElementById('jamBox').innerHTML="🕐 "+jam+"<br><span style='font-s
 }
 setInterval(updateJam,1000);updateJam();
 </script>
+  <div style="background:white;margin:15px;padding:15px;border-radius:15px;color:#0f172a">
+<h3 style="text-align:center;margin:0 0 10px">📸 Galeri Foto Football</h3>
+<input type="file" id="inputFoto" accept="image/*" style="background:#e2e8f0;color:black">
+<button onclick="uploadFoto()" style="width:100%;padding:11px;border:none;border-radius:10px;background:#16a34a;color:white;font-weight:bold;margin-top:8px;cursor:pointer">UPLOAD FOTO</button>
+<div id="galeriList" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"></div>
+</div>
+<script>
+let fotoList=JSON.parse(localStorage.getItem('fotoFootball')||'[]');
+function tampilFoto(){
+let el=document.getElementById('galeriList');
+if(fotoList.length==0){el.innerHTML="<p style='grid-column:span 2;text-align:center;color:gray'>Belum ada foto</p>";return}
+el.innerHTML=fotoList.map((f,i)=>`<div style="position:relative"><img src="${f}" style="width:100%;height:120px;object-fit:cover;border-radius:10px"><button onclick="hapusFoto(${i})" style="position:absolute;top:5px;right:5px;background:red;color:white;border:none;border-radius:50%;width:25px;height:25px">X</button></div>`).join('');
+}
+function uploadFoto(){
+let file=document.getElementById('inputFoto').files[0];
+if(!file){alert('Pilih foto dulu say!');return}
+let r=new FileReader();
+r.onload=function(e){fotoList.unshift(e.target.result);localStorage.setItem('fotoFootball',JSON.stringify(fotoList));tampilFoto();document.getElementById('inputFoto').value=''};
+r.readAsDataURL(file);
+}
+function hapusFoto(i){if(confirm('Hapus foto ini?')){fotoList.splice(i,1);localStorage.setItem('fotoFootball',JSON.stringify(fotoList));tampilFoto();}}
+tampilFoto();
+</script>
 </body>
 </html>
