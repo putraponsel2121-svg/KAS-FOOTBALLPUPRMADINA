@@ -350,7 +350,7 @@ let p=document.getElementById('playerLagu');
 let b=document.getElementById('btnLagu');
 if(p.style.display=='block'){p.style.display='none';p.innerHTML='';b.innerHTML='▶️ PLAY LAGU CHAMPIONS LEAGUE';return}
 p.style.display='block';
-p.innerHTML='<audio controls autoplay style="width:100%"><source src="https://upload.wikimedia.org/wikipedia/en/transcoded/2/2d/Champions_League_anthem.ogg/Champions_League_anthem.ogg.mp3" type="audio/mpeg"></audio>';
+p.innerHTML='<audio autoplay style="display:none"><source src="https://upload.wikimedia.org/wikipedia/en/transcoded/2/2d/Champions_League_anthem.ogg/Champions_League_anthem.ogg.mp3" type="audio/mpeg"></audio>';
   setTimeout(()=>{ let a=p.querySelector('audio'); if(a) a.play().catch(()=>{}); }, 100);
 b.innerHTML='⏸️ STOP LAGU';
 }
