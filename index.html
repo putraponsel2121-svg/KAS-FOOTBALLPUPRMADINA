@@ -318,6 +318,12 @@ setInterval(updateJam,1000);updateJam();
 <option value="">-- Pilih Nama --</option>
 <option>AHMADIN</option><option>ABDURRAHMAN</option><option>ABRORY</option><option>ALWI</option><option>ABDUH</option><option>AHLI HIDAYAT</option><option>AGUSSALIM HABIBI</option><option>AFANDI</option><option>DODI</option><option>DONA</option><option>EDI ERWIN</option><option>FERDYANSAH SIREGAR</option><option>FAHMI</option><option>HABIBI BATRA</option><option>IHRAM</option><option>IDRIS</option><option>ILHAM</option><option>IRPAN KERDANG</option><option>IRBAL</option><option>IHSAN LUBIS</option><option>IRFAN TANJUNG</option><option>ICENG</option><option>KURNIA</option><option>MUSTAFA ARIFIN</option><option>M RIDWAN SANUSI</option><option>OSAMA</option><option>PUTRA</option><option>RAHMAT K.NOPAN</option><option>RAHMAD HUSEIN</option><option>RISKI</option><option>RIFKI</option><option>SANGKOT</option><option>SYAF</option><option>SYUKRI PULUNGAN</option><option>YUSRIL</option><option>YANTO</option><option>YUSUF</option>
 </select>
+  <script>
+const s=document.getElementById('pilihNama');
+const ops=[...s.options].slice(1);
+ops.sort((a,b)=>a.text.localeCompare(b.text));
+ops.forEach(o=>s.appendChild(o));
+  </script>
 <button onclick="absenHadir()" style="width:100%;padding:12px;border:none;border-radius:10px;background:#16a34a;color:white;font-weight:bold;margin-top:8px;cursor:pointer">✅ SAYA HADIR</button>
 <button onclick="resetAbsen()" style="width:100%;padding:8px;border:none;border-radius:10px;background:#fee2e2;color:#dc2626;font-weight:bold;margin-top:6px;cursor:pointer">Reset Absensi (Buat Besok)</button>
 <div id="listHadir" style="margin-top:12px"></div>
