@@ -27,6 +27,12 @@ button{width:100%;padding:12px;border:none;border-radius:10px;background:#2563eb
 .saldo{display:flex;flex-wrap:wrap;gap:8px;text-align:center;margin-bottom:12px}
 .saldo div{flex:1 1 30%;background:#334155;padding:10px;border-radius:10px;color:white;font-size:12px}
 .saldo b{font-size:17px;display:block}
+  .saldo .klik{cursor:pointer;border:2px solid transparent}
+.saldo .klik:active{border-color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:999;padding:15px}
+.modal.show{display:flex}
+.modalBox{background:#fffcc2;color:black;border-radius:15px;padding:15px;width:100%;max-width:500px;max-height:85vh;overflow-y:auto}
+.modalBox .trx{background:#334155;color:white}
 .hidden{display:none}
 </style>
 </head>
@@ -57,8 +63,8 @@ button{width:100%;padding:12px;border:none;border-radius:10px;background:#2563eb
 <div class="saldo">
 <div>TOTAL IURAN<br><b id="totalIuran" style="color:#60a5fa">Rp 0</b></div>
 <div>DONASI<br><b id="totalDonasi" style="color:#60a5fa">Rp 0</b></div>
-<div>TOTAL MASUK<br><b id="totalMasuk" style="color:#22c55e">Rp 0</b></div>
-<div>TOTAL KELUAR<br><b id="totalKeluar" style="color:#ef4444">Rp 0</b></div>
+<div class="klik" onclick="bukaRincian('masuk')">TOTAL MASUK 🔎<br><b id="totalMasuk" style="color:#22c55e">Rp 0</b></div>
+<div class="klik" onclick="bukaRincian('keluar')">TOTAL KELUAR 🔎<br><b id="totalKeluar" style="color:#ef4444">Rp 0</b></div>
 <div>SALDO AKHIR<br><b id="saldoAkhir" style="color:#60a5fa">Rp 0</b></div>
 </div>
 <div class="card">
@@ -351,6 +357,48 @@ b.innerHTML='⏸️ STOP LAGU';
   document.addEventListener('click', () => { let p=document.getElementById('playerLagu'); if(p && p.style.display!=='block'){ playLagu(); } }, { once:true });
 document.addEventListener('touchstart', () => { let p=document.getElementById('playerLagu'); if(p && p.style.display!=='block'){ playLagu(); } }, { once:true });
 tampilAbsen();
+  function bukaRincian(tipe){
+  let isi = document.getElementById('isiRincian');
+  let total = 0, html = "";
+  if(tipe === "masuk"){
+    document.getElementById('judulRincian').innerText = "📥 RINCIAN TOTAL MASUK";
+    let sudahBayar = pemain.filter(p => getBayar(p) > 0);
+    let iuran = sudahBayar.reduce((a,p) => a + getBayar(p), 0);
+    total += iuran;
+    html += `<b>Iuran Pemain (${sudahBayar.length} orang)</b>`;
+    sudahBayar.forEach(p => {
+      html += `<div class="trx"><span>${p.nama}</span><b style="color:#22c55e">+ Rp ${getBayar(p).toLocaleString('id-ID')}</b></div>`;
+    });
+    if(sudahBayar.length === 0) html += `<p style="font-size:13px">Belum ada iuran masuk.</p>`;
+    let donasi = kasList.filter(k => k.jenis === "masuk");
+    html += `<b style="display:block;margin-top:10px">Kas Masuk / Donasi</b>`;
+    donasi.forEach(k => {
+      total += parseInt(k.jumlah);
+      html += `<div class="trx"><div><b>${k.kategori}</b><br><span style="font-size:11px">${k.ket||''} - ${k.tgl||''}</span></div><b style="color:#22c55e">+ Rp ${parseInt(k.jumlah).toLocaleString('id-ID')}</b></div>`;
+    });
+    if(donasi.length === 0) html += `<p style="font-size:13px">Belum ada donasi.</p>`;
+  } else {
+    document.getElementById('judulRincian').innerText = "📤 RINCIAN TOTAL KELUAR";
+    let keluar = kasList.filter(k => k.jenis === "keluar");
+    keluar.forEach(k => {
+      total += parseInt(k.jumlah);
+      html += `<div class="trx"><div><b>${k.kategori}</b><br><span style="font-size:11px">${k.ket||''} - ${k.tgl||''}</span></div><b style="color:#ef4444">- Rp ${parseInt(k.jumlah).toLocaleString('id-ID')}</b></div>`;
+    });
+    if(keluar.length === 0) html = `<p style="font-size:13px">Belum ada pengeluaran.</p>`;
+  }
+  isi.innerHTML = html;
+  document.getElementById('totalRincian').innerText = "TOTAL: Rp " + total.toLocaleString('id-ID');
+  document.getElementById('modalRincian').classList.add('show');
+}
+function tutupRincian(){ document.getElementById('modalRincian').classList.remove('show'); }
 </script>
+  <div id="modalRincian" class="modal" onclick="if(event.target===this)tutupRincian()">
+<div class="modalBox">
+<b id="judulRincian" style="display:block;text-align:center;font-size:18px;margin-bottom:8px"></b>
+<div id="isiRincian"></div>
+<p id="totalRincian" style="text-align:center;font-weight:bold;margin:10px 0 0"></p>
+<button class="btnRed" onclick="tutupRincian()">TUTUP ✖️</button>
+</div>
+  </div>
 </body>
 </html>
