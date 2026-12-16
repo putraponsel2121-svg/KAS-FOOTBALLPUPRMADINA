@@ -114,7 +114,7 @@ let mingguOffset = 0;
 let editKasId = null;
 function getBayar(p){ return p.bayarrp ?? p.bayarRp ?? 0; }
 async function loadData(){
-  let p = await db.from('pemain').select('*').order('id');
+  let p = await db.from('pemain').select('*').order('nama');
   if(p.error) alert("Error load pemain: "+p.error.message);
   if(p.data) pemain = p.data;
   let k = await db.from('kas').select('*').order('id',{ascending:false});
