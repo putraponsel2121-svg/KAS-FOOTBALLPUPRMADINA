@@ -311,7 +311,7 @@ function updateJam(){
 let now=new Date();
 let jam=now.toLocaleTimeString('id-ID');
 let tgl=now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-document.getElementById('jamBox').innerHTML="🕐 "+jam+"<br><span style='font-size:14px;font-weight:normal'>"+tgl+"</span>";
+document.getElementById('jamBox').innerHTML="🕓 "+jam+"<br><span style='font-size:14px;font-weight:normal'>"+tgl+"</span>";
 }
 setInterval(updateJam,1000);updateJam();
 </script>
