@@ -50,8 +50,6 @@ body.dark h1, body.dark h2, body.dark p, body.dark b { color:#fff !important; }
 #lampuGantung.nyala .bohlam{filter:none;opacity:1;text-shadow:0 0 20px #FFD700,0 0 40px #FFD700;}
 #lampuGantung .taliTarik{width:2px;height:22px;background:#FFD700;margin:2px auto 0;}
 #lampuGantung.nyala::after{content:'';position:absolute;top:60px;left:50%;transform:translateX(-50%);width:140px;height:140px;background:radial-gradient(circle,rgba(255,215,0,0.35),transparent 70%);border-radius:50%;z-index:-1;}
-/* KUNANG-KUNANG TERBANG */
-.kunang{position:fixed;width:8px;height:8px;background:#FFEB3B;border-radius:50%;box-shadow:0 0 10px 4px #FFEB3B,0 0 20px 8px rgba(255,235,59,0.6);z-index:9998;pointer-events:none;transition:left 4s ease-in-out,top 4s ease-in-out,opacity 1s;}
 </style>
 </head>
 <body>
@@ -430,18 +428,6 @@ function tarikLampu(){
   l.classList.toggle('nyala');
   gantiMode();
 }
-  // BIKIN 12 KUNANG-KUNANG JALAN-JALAN
-for(let i=0;i<12;i++){
-  let k=document.createElement('div'); k.className='kunang'; k.id='kunang'+i;
-  document.body.appendChild(k);
-  k.style.left=Math.random()*90+'vw'; k.style.top=Math.random()*80+'vh';
-  setInterval(()=>{
-    let el=document.getElementById('kunang'+i);
-    el.style.left=Math.random()*90+'vw';
-    el.style.top=Math.random()*80+'vh';
-    el.style.opacity=Math.random()>0.3?'1':'0.2';
-  },3000+Math.random()*2000);
-  }
 if(localStorage.getItem('modeKas')=='gelap'){ document.body.classList.add('dark'); document.getElementById('lampuGantung').classList.add('nyala'); }
 </script>
   <div id="modalRincian" class="modal" onclick="if(event.target===this)tutupRincian()">
