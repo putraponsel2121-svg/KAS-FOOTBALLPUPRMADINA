@@ -37,10 +37,23 @@ input{width:100%;padding:13px 12px;background:#1e1e1a;border:1px solid #2a2a2a;b
   .light-cone{border-left-width:140px;border-right-width:140px;border-bottom-width:280px}
   .card{margin-left:0;width:92%;margin-top:280px}
 }
+.stadium{position:fixed;inset:0;z-index:0;pointer-events:none}
+.grass{position:absolute;bottom:0;width:100%;height:22%;background:repeating-linear-gradient(90deg,#1a7a2e 0 60px,#157026 60px 120px);border-top:3px solid #fff}
+.goal{position:absolute;bottom:22%;right:6%;width:180px;height:110px;border:4px solid #fff;border-bottom:none;background:rgba(255,255,255,.1)}
+.net{background-image:linear-gradient(#ffffff33 1px,transparent 1px),linear-gradient(90deg,#ffffff33 1px,transparent 1px);background-size:14px 14px;width:100%;height:100%}
+#ball{position:absolute;bottom:24%;left:8%;font-size:48px;transition:all 1s cubic-bezier(.2,.8,.3,1)}
+#goalText{position:absolute;top:35%;left:50%;transform:translate(-50%,-50%) scale(0);font-size:48px;font-weight:900;color:#FFD700;text-shadow:0 0 20px #FFD700;transition:.4s;z-index:5}
+#goalText.show{transform:translate(-50%,-50%) scale(1) rotate(-5deg)}
 </style>
 </head>
 <body>
-<div class="room"></div>
+<div class="stadium">
+<div class="grass"></div>
+<div class="goal"><div class="net"></div></div>
+<div id="ball">⚽</div>
+<div id="goalText">GOOOAL! 🎉</div>
+</div>
+  <div class="room"></div>
 <div class="firefly" style="top:30%;left:15%"></div><div class="firefly" style="top:45%;left:8%"></div><div class="firefly" style="top:60%;left:25%"></div><div class="firefly" style="top:35%;left:55%"></div><div class="firefly" style="top:65%;left:45%"></div>
 
 <div class="lamp-area">
@@ -68,7 +81,15 @@ input{width:100%;padding:13px 12px;background:#1e1e1a;border:1px solid #2a2a2a;b
   <p style="font-size:16px; font-weight:bold; color:#FFD700; margin:0;">📡 KAS FOOTBALL PUPR 🛰️</p>
   <p style="font-size:12px; color:#aaa; margin:5px 0 0;">Klik tombol Login di bawah untuk masuk</p>
 </div>
-  <button class="btn" onclick="window.location.href='kas.html'">LOGIN - MASUK KE KAS ➡️</button>
+  <button class="btn" onclick="shootGoal()">LOGIN - MASUK KE KAS ➡️</button>
+<script>
+function shootGoal(){
+  document.getElementById('ball').style.left='75%';
+  document.getElementById('ball').style.transform='rotate(720deg)';
+  setTimeout(()=>{document.getElementById('goalText').classList.add('show')},1000);
+  setTimeout(()=>{window.location.href='kas.html'},2200);
+}
+</script>
 </div>
 </body>
 </html>
