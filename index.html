@@ -101,6 +101,8 @@ for(let i=0;i<70;i++){
   rain.appendChild(d);
 }
 function shootGoal(){
+  mainkan('suaraGoal');
+mainkan('suaraTepuk');
   document.getElementById('ball').style.left='85%';
 document.getElementById('ball').style.bottom='23%';
   document.getElementById('ball').style.transform='rotate(720deg)';
@@ -126,9 +128,28 @@ flies.forEach(f=>{
   }
   terbang();
 });
+  // Buka kunci audio setelah sentuhan pertama
+function bukaAudio(){
+  ['suaraGoal','suaraTepuk'].forEach(id=>{
+    const a = document.getElementById(id);
+    a.play().then(()=>{ a.pause(); a.currentTime = 0; }).catch(()=>{});
+  });
+  document.removeEventListener('click', bukaAudio);
+  document.removeEventListener('touchstart', bukaAudio);
+}
+document.addEventListener('click', bukaAudio);
+document.addEventListener('touchstart', bukaAudio);
+
+// Fungsi pemutar yang aman
+function mainkan(id){
+  const a = document.getElementById(id);
+  if(!a) return;
+  a.currentTime = 0;
+  a.play().catch(e => console.log('Audio gagal:', e));
+}
 </script>
 </div>
- <audio id="suaraGoal" src="https://www.soundjay.com/misc/sounds/air-horn-1.mp3" preload="auto"></audio>
-<audio id="suaraTepuk" src="https://www.soundjay.com/human/sounds/applause-1.mp3" preload="auto"></audio>
+ <audio id="suaraGoal" src="goal.mp3" preload="auto"></audio>
+<audio id="suaraTepuk" src="tepuk.mp3" preload="auto"></audio>
 </body>
 </html>
