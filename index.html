@@ -130,7 +130,7 @@ flies.forEach(f=>{
 });
   // Buka kunci audio setelah sentuhan pertama
 function bukaAudio(){
-  ['suaraGoal','suaraTepuk'].forEach(id=>{
+  ['suaraGoal','suaraTepuk','suaraPetir','suaraHujan'].forEach(id=>{
     const a = document.getElementById(id);
     a.play().then(()=>{ a.pause(); a.currentTime = 0; }).catch(()=>{});
   });
@@ -147,9 +147,21 @@ function mainkan(id){
   a.currentTime = 0;
   a.play().catch(e => console.log('Audio gagal:', e));
 }
+  // Hujan bunyi pas pertama klik
+document.addEventListener('click', ()=>{
+  const h = document.getElementById('suaraHujan');
+  if(h && h.paused) h.play().catch(()=>{});
+}, {once:true});
+
+// Petir bunyi tiap 8 detik
+setInterval(()=>{
+  mainkan('suaraPetir');
+}, 4000);
 </script>
 </div>
  <audio id="suaraGoal" src="goal.mp3" preload="auto"></audio>
 <audio id="suaraTepuk" src="tepuk.mp3" preload="auto"></audio>
+  <audio id="suaraPetir" src="petir.mp3" preload="auto"></audio>
+<audio id="suaraHujan" src="hujan.mp3" loop preload="auto"></audio>
 </body>
 </html>
