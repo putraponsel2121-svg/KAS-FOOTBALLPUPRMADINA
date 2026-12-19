@@ -18,8 +18,8 @@ body{background:#080806;min-height:100vh;overflow:hidden;color:#fff;display:flex
 /* CAHAYA LEBAR KAYA VIDEO */
 .light-cone{position:absolute;top:52px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:190px solid transparent;border-right:190px solid transparent;border-bottom:380px solid rgba(255,210,0,.22);filter:blur(3px);pointer-events:none}
 .floor{position:absolute;bottom:-180px;left:50%;transform:translateX(-50%);width:480px;height:120px;background:radial-gradient(ellipse, rgba(255,215,0,.45), transparent 70%);filter:blur(8px);border-radius:50%}
-.firefly{position:absolute;width:6px;height:6px;background:#FFE95A;border-radius:50%;box-shadow:0 0 12px 4px #FFD700;animation:blink 1.2s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.1}}
+.firefly{position:absolute;width:7px;height:7px;background:#FFE959;border-radius:50%;box-shadow:0 0 12px 4px #FFD700;animation:blink 1.2s infinite, terbang 8s ease-in-out infinite alternate;}
+@keyframes terbang{0%{transform:translate(0,0)}25%{transform:translate(40px,-30px)}50%{transform:translate(-30px,-60px)}75%{transform:translate(50px,-20px)}100%{transform:translate(-20px,20px)}}
 /* CARD */
 .card{position:relative;z-index:10;width:360px;background:rgba(18,18,14,.9);padding:30px 26px;border-radius:20px;border:1px solid #2a2a2a;margin-left:420px}
 .card h2{text-align:center}.card p{text-align:center;font-size:11px;color:#888;margin:6px 0 18px}
