@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - KAS FOOTBALL PUPR</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+  body{background:#0a0a08; min-height:100vh; display:flex; align-items:center; justify-content:center; overflow:hidden; color:#fff;}
+  .lamp-wrap{position:absolute; top:0; left:32%; transform:translateX(-50%); z-index:5;}
+  .wire{width:3px; height:80px; background:#333; margin:0 auto;}
+  .lamp{width:90px; height:45px; background:#111; border-radius:50% 50% 5px 5px; margin:0 auto; position:relative;}
+  .bulb{width:18px; height:18px; background:#FFD700; border-radius:50%; position:absolute; bottom:-12px; left:50%; transform:translateX(-50%); box-shadow:0 0 30px 10px #FFD700;}
+  .light{position:absolute; top:125px; left:50%; transform:translateX(-50%); border-left:170px solid transparent; border-right:170px solid transparent; border-top:420px solid rgba(255,215,0,.18); filter:blur(2px);}
+  .firefly{position:absolute; width:5px; height:5px; background:#FFE95A; border-radius:50%; box-shadow:0 0 10px 3px #FFD700; animation:blink 1.5s infinite;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+  .card{position:relative; z-index:10; width:360px; background:rgba(20,20,16,.92); padding:32px 28px; border-radius:20px; border:1px solid #333; margin-left:380px; box-shadow:0 30px 60px rgba(0,0,0,.6);}
+  .card h2{text-align:center; font-size:24px} .card p{text-align:center; font-size:12px; color:#888; margin:6px 0 20px}
+  input{width:100%; padding:13px 12px; background:#1e1e1a; border:1px solid #2a2a2a; border-radius:10px; color:#fff; outline:none; margin-bottom:12px;}
+  input:focus{border-color:#FFD700}
+  .btn{width:100%; padding:13px; background:#FFD700; border:none; border-radius:10px; font-weight:bold; cursor:pointer; font-size:14px;}
+  .or{text-align:center; font-size:10px; color:#666; margin:16px 0 12px;}
+  .social{display:flex; gap:10px} .social button{flex:1; padding:11px; background:#23231f; border:1px solid #333; color:#fff; border-radius:10px;}
+  @media(max-width:700px){ .card{margin-left:0; width:92%; margin-top:120px} .lamp-wrap{left:50%} }
+</style>
+</head>
+<body>
+<div class="firefly" style="top:30%;left:20%"></div><div class="firefly" style="top:45%;left:10%"></div><div class="firefly" style="top:25%;left:55%"></div>
+<div class="lamp-wrap"><div class="wire"></div><div class="lamp"><div class="bulb"></div></div><div class="light"></div></div>
+
+<div class="card">
+  <h2>Welcome Back</h2>
+  <p>KAS FOOTBALL PUPR MADINA - Masuk untuk lanjut</p>
+  <input type="text" placeholder="👤 Username">
+  <input type="password" placeholder="🔒 Password">
+  <button class="btn" onclick="window.location.href='kas.html'">Sign In ➡️</button>
+  <div class="or">OR CONTINUE WITH</div>
+  <div class="social"><button>G Google</button><button>◉ GitHub</button></div>
+</div>
+</body>
+</html>
