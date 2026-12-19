@@ -44,6 +44,9 @@ input{width:100%;padding:13px 12px;background:#1e1e1a;border:1px solid #2a2a2a;b
 #ball{position:absolute;bottom:24%;left:8%;font-size:48px;transition:all 1s cubic-bezier(.2,.8,.3,1)}
 #goalText{position:absolute;top:35%;left:50%;transform:translate(-50%,-50%) scale(0);font-size:48px;font-weight:900;color:#FFD700;text-shadow:0 0 20px #FFD700;transition:.4s;z-index:5}
 #goalText.show{transform:translate(-50%,-50%) scale(1) rotate(-5deg)}
+#rain{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.drop{position:absolute;top:-20px;width:2px;height:18px;background:rgba(255,255,255,.6);animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
 </style>
 </head>
 <body>
@@ -53,6 +56,7 @@ input{width:100%;padding:13px 12px;background:#1e1e1a;border:1px solid #2a2a2a;b
 <div id="ball">⚽</div>
 <div id="goalText">GOOOAL! 🎉</div>
 </div>
+<div id="rain"></div> 
   <div class="room"></div>
 <div class="firefly" style="top:30%;left:15%"></div><div class="firefly" style="top:45%;left:8%"></div><div class="firefly" style="top:60%;left:25%"></div><div class="firefly" style="top:35%;left:55%"></div><div class="firefly" style="top:65%;left:45%"></div>
 
@@ -83,6 +87,15 @@ input{width:100%;padding:13px 12px;background:#1e1e1a;border:1px solid #2a2a2a;b
 </div>
   <button class="btn" onclick="shootGoal()">LOGIN - MASUK KE KAS ➡️</button>
 <script>
+const rain=document.getElementById('rain');
+for(let i=0;i<70;i++){
+  let d=document.createElement('div');
+  d.className='drop';
+  d.style.left=Math.random()*100+'%';
+  d.style.animationDuration=(0.5+Math.random()*0.7)+'s';
+  d.style.animationDelay=Math.random()*1+'s';
+  rain.appendChild(d);
+}
 function shootGoal(){
   document.getElementById('ball').style.left='85%';
 document.getElementById('ball').style.bottom='23%';
