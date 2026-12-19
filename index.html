@@ -101,6 +101,10 @@ for(let i=0;i<70;i++){
   rain.appendChild(d);
 }
 function shootGoal(){
+  document.getElementById('suaraGoal').currentTime = 0;
+document.getElementById('suaraGoal').play();
+document.getElementById('suaraTepuk').currentTime = 0;
+document.getElementById('suaraTepuk').play();
   document.getElementById('ball').style.left='85%';
 document.getElementById('ball').style.bottom='23%';
   document.getElementById('ball').style.transform='rotate(720deg)';
@@ -128,5 +132,7 @@ flies.forEach(f=>{
 });
 </script>
 </div>
+ <audio id="suaraGoal" src="https://assets.mixkit.co/sfx/preview/mixkit-soccer-goal-cheer-1995.mp3" preload="auto"></audio>
+<audio id="suaraTepuk" src="https://assets.mixkit.co/sfx/preview/mixkit-crowd-applause-1388.mp3" preload="auto"></audio> 
 </body>
 </html>
