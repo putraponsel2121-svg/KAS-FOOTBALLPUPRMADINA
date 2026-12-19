@@ -90,7 +90,7 @@ input{width:100%;padding:13px 12px;background:#1e1e1a;border:1px solid #2a2a2a;b
   <p style="font-size:12px; color:#aaa; margin:5px 0 0;">Klik tombol Login di bawah untuk masuk</p>
 </div>
   <button class="btn" onclick="shootGoal()">LOGIN - MASUK KE KAS ➡️</button>
-<script>
+<script> 
 const rain=document.getElementById('rain');
 for(let i=0;i<70;i++){
   let d=document.createElement('div');
@@ -113,6 +113,18 @@ document.getElementById('ball').style.bottom='23%';
   void l.offsetWidth;
   l.classList.add('flash');
 }, 4000);
+  // Kunang-kunang terbang tak beraturan
+let flies = document.querySelectorAll('.firefly');
+flies.forEach(f=>{
+  f.style.transition = 'all 2.5s ease-in-out';
+  function terbang(){
+    f.style.left = Math.random()*90+'%';
+    f.style.top = Math.random()*90+'%';
+    f.style.opacity = Math.random()*0.7+0.3;
+    setTimeout(terbang, 2000 + Math.random()*2000);
+  }
+  terbang();
+});
 </script>
 </div>
 </body>
